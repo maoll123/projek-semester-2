@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Mahasiswa</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        .card {
+            backdrop-filter: blur(10px);
+            border: none !important;
+        }
+        
+        .table tbody tr:hover {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-warning:hover, .btn-outline-danger:hover {
+            transform: scale(1.05);
+            transition: all 0.2s ease;
+        }
+        
+        .badge {
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-group .btn {
+            margin: 0 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .d-flex.justify-content-between {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            
+            .btn-group .btn {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<%- include('../partials/_nav') %>
+
+<div class="container mt-4">
+
+    <% messages = typeof messages !== 'undefined' ? messages : {}; %>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <% if (messages.success) { %>
+            <div id="toast-success" class="toast text-bg-success" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <strong class="me-auto">Sukses</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body"><%= messages.success %></div>
+            </div>
+        <% } %>
+        <% if (messages.error) { %>
+            <div id="toast-error" class="toast text-bg-danger" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong class="me-auto">Gagal</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body"><%= messages.error %></div>
+            </div>
+        <% } %>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var toastElements = document.querySelectorAll('.toast');
+            toastElements.forEach(function(el){
+                var toast = new bootstrap.Toast(el);
+                toast.show();
+            });
+        });
+    </script>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-primary fw-bold">
+            <i class="bi bi-people-fill me-2"></i>Data Mahasiswa
+        </h1>
+        <a href="/mahasiswa/create" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-plus-circle-fill me-2"></i>Tambah Mahasiswa
+        </a>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" style="border-radius: 1rem; overflow: hidden;">
+                    <thead style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                        <tr>
+                            <th class="border-0 fw-semibold py-4 px-4">
+                                <i class="bi bi-hash me-2"></i>No
+                            </th>
+                            <th class="border-0 fw-semibold py-4 px-4">
+                                <i class="bi bi-card-text me-2"></i>NRP
+                            </th>
+                            <th class="border-0 fw-semibold py-4 px-4">
+                                <i class="bi bi-person me-2"></i>Nama
+                            </th>
+                            <th class="border-0 fw-semibold py-4 px-4">
+                                <i class="bi bi-gender-ambiguous me-2"></i>Jenis Kelamin
+                            </th>
+                            <th class="border-0 fw-semibold py-4 px-4">
+                                <i class="bi bi-camera me-2"></i>Foto
+                            </th>
+                            <th class="border-0 fw-semibold py-4 px-4">
+                                <i class="bi bi-calendar me-2"></i>Created At
+                            </th>
+                            <th class="border-0 fw-semibold py-4 px-4">
+                                <i class="bi bi-gear me-2"></i>Aksi
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody style="background: rgba(255, 255, 255, 0.95);">
+                        <% if (data && data.length > 0) { %>
+                            <% data.forEach((item, index) => { %>
+                                <tr class="border-bottom border-light" style="transition: all 0.3s ease;">
+                                    <td class="py-3 px-4 fw-semibold"><%= index + 1 %></td>
+                                    <td class="py-3 px-4">
+                                        <span class="badge bg-light text-dark px-3 py-2 rounded-pill">
+                                            <%= item.nrp %>
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4 fw-semibold text-primary"><%= item.nama %></td>
+                                    <td class="py-3 px-4">
+                                        <% if (item.jenis_kelamin === 'Laki-laki') { %>
+                                            <span class="badge bg-primary px-3 py-2 rounded-pill">
+                                                <i class="bi bi-gender-male me-1"></i><%= item.jenis_kelamin %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger px-3 py-2 rounded-pill">
+                                                <i class="bi bi-gender-female me-1"></i><%= item.jenis_kelamin %>
+                                            </span>
+                                        <% } %>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <% if (item.foto_mahasiswa) { %>
+                                            <img src="/images/<%= item.foto_mahasiswa %>" alt="Foto" 
+                                                 class="rounded-circle shadow-sm" 
+                                                 style="width: 50px; height: 50px; object-fit: cover; border: 3px solid #fff;">
+                                        <% } else { %>
+                                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" 
+                                                 style="width: 50px; height: 50px;">
+                                                <i class="bi bi-person text-muted"></i>
+                                            </div>
+                                        <% } %>
+                                    </td>
+                                    <td class="py-3 px-4 text-muted small">
+                                        <%= new Date(item.created_at).toLocaleDateString('id-ID', { 
+                                            year: 'numeric', month: 'short', day: 'numeric',
+                                            hour: '2-digit', minute: '2-digit' 
+                                        }) %>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <div class="btn-group" role="group">
+                                            <a href="/mahasiswa/edit/<%= item.id_mahasiswa %>" 
+                                               class="btn btn-outline-warning btn-sm rounded-pill me-1 shadow-sm"
+                                               data-bs-toggle="tooltip" title="Edit Mahasiswa">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <a href="/mahasiswa/delete/<%= item.id_mahasiswa %>" 
+                                               class="btn btn-outline-danger btn-sm rounded-pill shadow-sm"
+                                               onclick="return confirm('Yakin hapus mahasiswa <%= item.nama %>?')"
+                                               data-bs-toggle="tooltip" title="Hapus Mahasiswa">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <div class="text-muted">
+                                        <i class="bi bi-inbox display-4 mb-3"></i>
+                                        <h5>Tidak ada data mahasiswa</h5>
+                                        <p>Klik tombol "Tambah Mahasiswa" untuk menambah data baru</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Initialize tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+</script>
+</body>
+</html>

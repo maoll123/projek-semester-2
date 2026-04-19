@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Mahasiswa</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        .card {
+            backdrop-filter: blur(10px);
+            border: none !important;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-secondary:hover {
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<%- include('../partials/_nav') %>
+
+<div class="container mt-4">
+    <% messages = typeof messages !== 'undefined' ? messages : {}; %>
+    <% if (messages.success) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <%= messages.success %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+    <% if (messages.error) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <%= messages.error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <% } %>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <% if (messages.success) { %>
+            <div id="toast-success" class="toast text-bg-success" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <strong class="me-auto">Sukses</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body"><%= messages.success %></div>
+            </div>
+        <% } %>
+        <% if (messages.error) { %>
+            <div id="toast-error" class="toast text-bg-danger" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong class="me-auto">Gagal</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body"><%= messages.error %></div>
+            </div>
+        <% } %>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var toastElements = document.querySelectorAll('.toast');
+            toastElements.forEach(function(el){
+                var toast = new bootstrap.Toast(el);
+                toast.show();
+            });
+        });
+    </script>
+
+    <div class="card shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="card-header text-white border-0 py-4" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <h5 class="mb-0">
+                <i class="bi bi-pencil-square me-2"></i>Edit Mahasiswa
+            </h5>
+        </div>
+        <div class="card-body p-4" style="background: rgba(255, 255, 255, 0.95);">
+            <form action="/mahasiswa/edit/<%= data.id_mahasiswa %>" method="post" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="nrp" class="form-label fw-semibold">
+                            <i class="bi bi-card-text me-2"></i>NRP
+                        </label>
+                        <input type="text" class="form-control form-control-lg rounded-pill shadow-sm" id="nrp" name="nrp" required maxlength="20" value="<%= data.nrp %>">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="nama" class="form-label fw-semibold">
+                            <i class="bi bi-person me-2"></i>Nama Lengkap
+                        </label>
+                        <input type="text" class="form-control form-control-lg rounded-pill shadow-sm" id="nama" name="nama" required maxlength="100" value="<%= data.nama %>">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="jenis_kelamin" class="form-label fw-semibold">
+                        <i class="bi bi-gender-ambiguous me-2"></i>Jenis Kelamin
+                    </label>
+                    <select class="form-select form-select-lg rounded-pill shadow-sm" id="jenis_kelamin" name="jenis_kelamin" required>
+                        <option value="">-- Pilih Jenis Kelamin --</option>
+                        <option value="Laki-laki" <%= data.jenis_kelamin === 'Laki-laki' ? 'selected' : '' %>>👨 Laki-laki</option>
+                        <option value="Perempuan" <%= data.jenis_kelamin === 'Perempuan' ? 'selected' : '' %>>👩 Perempuan</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="foto_mahasiswa" class="form-label fw-semibold">
+                        <i class="bi bi-camera me-2"></i>Foto Mahasiswa
+                    </label>
+                    <% if (data.foto_mahasiswa) { %>
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center">
+                                <img src="/images/<%= data.foto_mahasiswa %>" alt="Foto Mahasiswa" 
+                                     class="rounded-circle shadow-sm me-3" 
+                                     style="width: 80px; height: 80px; object-fit: cover; border: 4px solid #fff;">
+                                <div>
+                                    <p class="mb-1 fw-semibold">Foto saat ini</p>
+                                    <small class="text-muted">Upload foto baru untuk mengganti</small>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                    <input type="file" class="form-control form-control-lg rounded-pill shadow-sm" id="foto_mahasiswa" name="foto_mahasiswa" accept="image/*">
+                    <input type="hidden" name="foto_lama" value="<%= data.foto_mahasiswa || '' %>">
+                    <small class="form-text text-muted mt-2">
+                        <i class="bi bi-info-circle me-1"></i>Biarkan kosong jika tidak ingin mengubah foto. Format: JPG, PNG, GIF. Maksimal 5MB
+                    </small>
+                </div>
+                
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="/mahasiswa" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                        <i class="bi bi-arrow-left me-2"></i>Batal
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+                        <i class="bi bi-save-fill me-2"></i>Update Mahasiswa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

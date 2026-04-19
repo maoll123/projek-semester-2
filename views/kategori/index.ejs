@@ -1,0 +1,69 @@
+<%- include('../partials/_head') %>
+
+<%- include('../partials/_messages') %>
+
+<%- include('../partials/_nav') %>
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Data Kategori</h5>
+            <a href="/kategori/create" class="btn btn-sm btn-success">
+                + Tambah Kategori
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover align-middle shadow-sm">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th style="width: 60px;">#</th>
+                            <th>Nama Kategori</th>
+                            <th style="width: 200px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (data.length === 0) { %>
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">
+                                    Belum ada kategori.
+                                </td>
+                            </tr>
+                        <% } %>
+                    <% if (data.length === 0) { %>
+                        <tr>
+                            <td colspan="3">
+                                <div class="alert alert-info mb-0" role="alert">
+                                    Data kategori kosong. Klik "Tambah Kategori" untuk membuat baru.
+                                </div>
+                            </td>
+                        </tr>
+                    <% } %>
+                        <% for (var i = 0; i < data.length; i++) { %>
+                        <tr>
+                            <td class="text-center"><%= i + 1 %></td>
+                            <td><%= data[i].nama_kategori %></td>
+                            <td class="text-center">
+                                <a href="/kategori/edit/<%= data[i].id_kategori %>"
+                                   class="btn btn-sm btn-warning me-1" title="Edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="/kategori/delete/<%= data[i].id_kategori %>"
+                                   class="btn btn-sm btn-danger" title="Hapus"
+                                   onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<%- include('../partials/_foot') %>
