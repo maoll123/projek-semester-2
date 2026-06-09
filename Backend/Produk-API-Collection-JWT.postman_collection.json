@@ -1,0 +1,435 @@
+{
+  "info": {
+    "_postman_id": "auth-api-collection",
+    "name": "Auth & API Collection (with JWT)",
+    "description": "Complete API Collection dengan Authentication menggunakan JSON Web Token (JWT)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 AUTH ENDPOINTS",
+      "item": [
+        {
+          "name": "1. Register New User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "register"]
+            },
+            "description": "✅ Register akun baru dengan email dan password.\n\n**Request Body:**\n- `email`: Email pengguna (harus unik, format valid)\n- `password`: Password minimal 6 karakter\n\n**Response:**\n- `success`: true/false\n- `token`: JWT Token untuk authentication\n- `expiresIn`: 24h\n\n**Contoh Response Sukses (201):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Registrasi berhasil! Token telah dibuat.\",\n  \"data\": {\n    \"id_user\": 1,\n    \"email\": \"user@example.com\",\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"expiresIn\": \"24h\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            },
+            "description": "✅ Login dengan email dan password yang sudah terdaftar.\n\n**Request Body:**\n- `email`: Email pengguna\n- `password`: Password pengguna\n\n**Response:**\n- `success`: true/false\n- `token`: JWT Token untuk protected routes\n- User data tanpa password\n\n**Contoh Response Sukses (200):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Login berhasil!\",\n  \"data\": {\n    \"user\": {\n      \"id_user\": 1,\n      \"email\": \"user@example.com\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"expiresIn\": \"24h\"\n  }\n}\n```\n\n**⚠️ PENTING:** Simpan token dari response, gunakan di header Authorization untuk request ke protected routes:\n`Authorization: Bearer {token}`"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Get User Profile (Protected)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c2VyIjoxLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3MTEyODk2MDAsImV4cCI6MTcxMTM3NjAwMH0.1234567890",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "profile"]
+            },
+            "description": "🔒 Ambil profile user yang sedang login. Memerlukan JWT Token di header.\n\n**Header Required:**\n- `Authorization: Bearer {token}` - Gunakan token dari login\n\n**Contoh Response Sukses (200):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Profile berhasil diambil\",\n  \"data\": {\n    \"id_user\": 1,\n    \"email\": \"user@example.com\"\n  }\n}\n```\n\n**Error (401) - Token tidak valid atau expired:**\n```json\n{\n  \"success\": false,\n  \"message\": \"Invalid or expired token\"\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c2VyIjoxLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3MTEyODk2MDAsImV4cCI6MTcxMTM3NjAwMH0.1234567890",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/refresh-token",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "refresh-token"]
+            },
+            "description": "🔄 Refresh JWT token yang sedang aktif.\n\n**Header Required:**\n- `Authorization: Bearer {token}` - Token lama yang masih valid\n\n**Contoh Response Sukses (200):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Token berhasil di-refresh\",\n  \"data\": {\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c2VyIjoxLCAiZW1haWwiOiJ1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzExMzc2MDAwLCJleHAiOjE3MTE0NjI0MDB9.987654321\",\n    \"expiresIn\": \"24h\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c2VyIjoxLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3MTEyODk2MDAsImV4cCI6MTcxMTM3NjAwMH0.1234567890",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "🚪 Logout user (Token invalidation di sisi client).\n\n**Header Required:**\n- `Authorization: Bearer {token}`\n\n**Contoh Response Sukses (200):**\n```json\n{\n  \"success\": true,\n  \"message\": \"Logout berhasil! Silakan hapus token di sisi client.\"\n}\n```\n\n**Langkah setelah logout:**\n1. Hapus token dari localStorage/sessionStorage\n2. Redirect ke halaman login\n3. Clear user session"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📦 PRODUCTS API",
+      "item": [
+        {
+          "name": "1. GET All Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/produk",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "produk"]
+            },
+            "description": "✅ Mengambil semua data produk dengan informasi kategori. (Public - Tidak perlu token)"
+          },
+          "response": []
+        },
+        {
+          "name": "2. GET Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/produk/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "produk", "1"]
+            },
+            "description": "✅ Mengambil data produk berdasarkan ID. Ubah angka 1 dengan ID yang ingin dicari."
+          },
+          "response": []
+        },
+        {
+          "name": "3. POST Create New Product (Protected)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c2VyIjoxLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3MTEyODk2MDAsImV4cCI6MTcxMTM3NjAwMH0.1234567890",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_produk\": \"Laptop Gaming\",\n  \"harga\": 15000000,\n  \"id_kategori\": 1,\n  \"gambar_produk\": \"laptop-gaming.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/produk",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "produk"]
+            },
+            "description": "🔒 Membuat produk baru. Memerlukan JWT Token di header Authorization. Pastikan id_kategori sudah ada di database."
+          },
+          "response": []
+        },
+        {
+          "name": "4. PUT Update Product (Protected)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c2VyIjoxLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3MTEyODk2MDAsImV4cCI6MTcxMTM3NjAwMH0.1234567890",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_produk\": \"Laptop Gaming Pro\",\n  \"harga\": 18000000,\n  \"id_kategori\": 1,\n  \"gambar_produk\": \"laptop-gaming-pro.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/produk/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "produk", "1"]
+            },
+            "description": "🔒 Mengubah data produk. Memerlukan JWT Token. Ubah ID dan data sesuai kebutuhan."
+          },
+          "response": []
+        },
+        {
+          "name": "5. DELETE Product (Protected)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c2VyIjoxLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3MTEyODk2MDAsImV4cCI6MTcxMTM3NjAwMH0.1234567890",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/produk/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "produk", "1"]
+            },
+            "description": "🔒 Menghapus produk berdasarkan ID. Memerlukan JWT Token. Ubah angka 1 dengan ID yang ingin dihapus."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👥 USERS API",
+      "item": [
+        {
+          "name": "GET All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users"]
+            },
+            "description": "✅ Mengambil semua data pengguna (tanpa password)"
+          },
+          "response": []
+        },
+        {
+          "name": "GET User by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users", "1"]
+            },
+            "description": "✅ Mengambil data pengguna berdasarkan ID. Ubah angka 1 dengan ID yang ingin dicari."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📚 CATEGORIES API",
+      "item": [
+        {
+          "name": "GET All Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/kategori",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "kategori"]
+            },
+            "description": "✅ Mengambil semua kategori produk"
+          },
+          "response": []
+        },
+        {
+          "name": "GET Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/kategori/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "kategori", "1"]
+            },
+            "description": "✅ Mengambil data kategori berdasarkan ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🎓 MAHASISWA API",
+      "item": [
+        {
+          "name": "GET All Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/mahasiswa",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "mahasiswa"]
+            },
+            "description": "✅ Mengambil semua data mahasiswa"
+          },
+          "response": []
+        },
+        {
+          "name": "GET Mahasiswa by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/mahasiswa/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "mahasiswa", "1"]
+            },
+            "description": "✅ Mengambil data mahasiswa berdasarkan ID"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_email",
+      "value": "user@example.com",
+      "type": "string"
+    }
+  ]
+}
