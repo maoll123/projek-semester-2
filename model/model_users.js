@@ -45,6 +45,15 @@ class model_users {
       });
     });
   }
+
+  static delete(id) {
+    return new Promise((resolve, reject) => {
+      connection.query('DELETE FROM users WHERE id_user = ?', [id], (err, result) => {
+        if (err) return reject(err);
+        resolve(result);
+      });
+    });
+  }
 }
 
 module.exports = model_users;

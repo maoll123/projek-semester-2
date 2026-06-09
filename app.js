@@ -12,6 +12,12 @@ var kategoriRouter = require('./routes/kategori');
 var produkRouter = require('./routes/produk');
 var mahasiswaRouter = require('./routes/mahasiswa');
 
+// API Routes
+var apiKategoriRouter = require('./routes/api/kategori');
+var apiProdukRouter = require('./routes/api/produk');
+var apiMahasiswaRouter = require('./routes/api/mahasiswa');
+var apiUsersRouter = require('./routes/api/users');
+
 // add session + flash support for storing messages
 var session = require('express-session');
 var flash = require('express-flash');
@@ -49,6 +55,12 @@ app.use('/kip-k', kipkRouter);
 app.use('/kategori', kategoriRouter);
 app.use('/produk', produkRouter);
 app.use('/mahasiswa', mahasiswaRouter);
+
+// API Routes
+app.use('/api/kategori', apiKategoriRouter);
+app.use('/api/produk', apiProdukRouter);
+app.use('/api/mahasiswa', apiMahasiswaRouter);
+app.use('/api/users', apiUsersRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

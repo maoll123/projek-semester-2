@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "produk-api-collection",
+    "name": "Produk API Collection",
+    "description": "RESTful API untuk mengelola produk dengan informasi kategori",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET All Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/produk",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "produk"]
+        },
+        "description": "Mengambil semua data produk dengan informasi kategori"
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET Product by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/produk/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "produk", "1"]
+        },
+        "description": "Mengambil data produk berdasarkan ID. Ubah angka 1 dengan ID yang ingin dicari."
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST Create New Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_produk\": \"Laptop Gaming\",\n  \"harga\": 15000000,\n  \"id_kategori\": 1,\n  \"gambar_produk\": \"laptop-gaming.jpg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/produk",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "produk"]
+        },
+        "description": "Membuat produk baru. Pastikan id_kategori sudah ada di database."
+      },
+      "response": []
+    },
+    {
+      "name": "4. PUT Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_produk\": \"Laptop Gaming Pro\",\n  \"harga\": 18000000,\n  \"id_kategori\": 1,\n  \"gambar_produk\": \"laptop-gaming-pro.jpg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/produk/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "produk", "1"]
+        },
+        "description": "Mengubah data produk. Ubah ID dan data sesuai kebutuhan."
+      },
+      "response": []
+    },
+    {
+      "name": "5. DELETE Product",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/produk/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "produk", "1"]
+        },
+        "description": "Menghapus produk berdasarkan ID. Ubah angka 1 dengan ID yang ingin dihapus."
+      },
+      "response": []
+    }
+  ]
+}

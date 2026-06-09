@@ -148,4 +148,43 @@ router.post('/profile/edit', requireAuth, async function(req, res, next) {
   }
 });
 
+router.get('/change-password', requireAuth, function(req, res, next) {
+  res.render('users/change-password', { title: 'Ganti Password' });
+});
+
+router.post('/change-password', requireAuth, async function(req, res, next) {
+  const user = req.session.user;
+  const currentPassword = req.body.current_password;
+  const newPassword = req.body.new_password;
+  const confirmPassword = req.body.confirm_password;
+
+  if (!currentPassword || !newPassword || !confirmPassword) {
+    req.flash('error', 'Semua field harus diisi');
+    return res.redirect('/users/change-password');
+  }
+
+  if (newPassword !== confirmPassword) {
+    req.flash('error', 'Password baru dan konfirmasi tidak cocok');
+    return res.redirect('/users/change-password');
+  }
+
+  try {
+    const userData = await userModel.getById(user.id_user);
+    const match = await bcrypt.compare(currentPassword, userData.password);
+    if (!match) {
+      req.flash('error', 'Password lama salah');
+      return res.redirect('/users/change-password');
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+    await userModel.update(user.id_user, { password: hashedPassword });
+
+    req.flash('success', 'Password berhasil diubah');
+    res.redirect('/users/profile');
+  } catch (err) {
+    req.flash('error', 'Terjadi masalah saat mengubah password');
+    res.redirect('/users/change-password');
+  }
+});
+
 module.exports = router;

@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "mahasiswa-api-collection",
+    "name": "Mahasiswa API Collection",
+    "description": "RESTful API untuk mengelola data mahasiswa",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET All Students",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/mahasiswa",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "mahasiswa"]
+        },
+        "description": "Mengambil semua data mahasiswa"
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/mahasiswa/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "mahasiswa", "1"]
+        },
+        "description": "Mengambil data mahasiswa berdasarkan ID. Ubah angka 1 dengan ID yang ingin dicari."
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST Create New Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nrp\": \"31216001\",\n  \"nama\": \"Ahmad Rahman\",\n  \"jenis_kelamin\": \"L\",\n  \"foto_mahasiswa\": \"ahmad-rahman.jpg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/mahasiswa",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "mahasiswa"]
+        },
+        "description": "Membuat mahasiswa baru. jenis_kelamin: L (Laki-laki) atau P (Perempuan)"
+      },
+      "response": []
+    },
+    {
+      "name": "4. PUT Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nrp\": \"31216001\",\n  \"nama\": \"Ahmad Rahman Putra\",\n  \"jenis_kelamin\": \"L\",\n  \"foto_mahasiswa\": \"ahmad-rahman-updated.jpg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/mahasiswa/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "mahasiswa", "1"]
+        },
+        "description": "Mengubah data mahasiswa. Ubah ID dan data sesuai kebutuhan."
+      },
+      "response": []
+    },
+    {
+      "name": "5. DELETE Student",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/mahasiswa/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "mahasiswa", "1"]
+        },
+        "description": "Menghapus mahasiswa berdasarkan ID. Ubah angka 1 dengan ID yang ingin dihapus."
+      },
+      "response": []
+    }
+  ]
+}
